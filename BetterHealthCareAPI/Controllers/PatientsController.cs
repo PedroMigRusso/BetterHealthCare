@@ -69,7 +69,7 @@ namespace BetterHealthCareAPI.Controllers
         /// </summary>
         /// <param name="id">Patient ID to update</param>
         /// <param name="patient">Updated patient data</param>
-        /// <returns>NoContent if successful, NotFound if patient doesn't exist</returns>
+        /// <returns>Updated patient if successful, NotFound if patient doesn't exist</returns>
         [HttpPut("{id}")]
         public async Task<IActionResult> Update(int id, [FromBody] PatientDto patient)
         {
@@ -81,7 +81,10 @@ namespace BetterHealthCareAPI.Controllers
 
             var success = await _service.UpdateAsync(id, patient);
             if (!success) return NotFound();
-            return NoContent();
+            
+            // Fetch and return the updated patient
+            var updatedPatient = await _service.GetByIdAsync(id);
+            return Ok(updatedPatient);
         }
 
         /// <summary>

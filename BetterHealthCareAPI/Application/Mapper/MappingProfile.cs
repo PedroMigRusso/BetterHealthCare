@@ -8,10 +8,21 @@ namespace BetterHealthCareAPI.Application.Mapper
     {
         public MappingProfile()
         {
-            CreateMap<Patient, PatientDto>().ReverseMap();
-            CreateMap<Procedure, ProcedureDto>().ReverseMap();
-            CreateMap<MedicalFile, MedicalFileDto>().ReverseMap();
-            CreateMap<PatientAction, PatientActionDto>().ReverseMap();
+            CreateMap<Patient, PatientDto>()
+                .ReverseMap()
+                .ForMember(dest => dest.Id, opt => opt.Ignore());
+            
+            CreateMap<Procedure, ProcedureDto>()
+                .ReverseMap()
+                .ForMember(dest => dest.Id, opt => opt.Ignore());
+            
+            CreateMap<MedicalFile, MedicalFileDto>()
+                .ReverseMap()
+                .ForMember(dest => dest.Id, opt => opt.Ignore());
+            
+            CreateMap<PatientAction, PatientActionDto>()
+                .ReverseMap()
+                .ForMember(dest => dest.Id, opt => opt.Ignore());
 
         }
     }

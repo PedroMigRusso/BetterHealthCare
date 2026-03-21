@@ -68,7 +68,7 @@ namespace BetterHealthCareAPI.Controllers
         /// </summary>
         /// <param name="id">Procedure ID to update</param>
         /// <param name="dto">Updated procedure data</param>
-        /// <returns>NoContent if successful, NotFound if procedure doesn't exist</returns>
+        /// <returns>Updated procedure if successful, NotFound if procedure doesn't exist</returns>
         [HttpPut("{id}")]
         public async Task<IActionResult> Update(int id, [FromBody] ProcedureDto dto)
         {
@@ -80,7 +80,10 @@ namespace BetterHealthCareAPI.Controllers
 
             var updated = await _service.UpdateAsync(id, dto);
             if (!updated) return NotFound();
-            return NoContent();
+            
+            // Fetch and return the updated procedure
+            var updatedProcedure = await _service.GetByIdAsync(id);
+            return Ok(updatedProcedure);
         }
 
         /// <summary>

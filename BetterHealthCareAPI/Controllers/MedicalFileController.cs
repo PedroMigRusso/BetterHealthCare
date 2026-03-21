@@ -72,7 +72,7 @@ namespace BetterHealthCareAPI.Controllers
         /// </summary>
         /// <param name="id">Medical file ID to update</param>
         /// <param name="dto">Updated medical file data</param>
-        /// <returns>NoContent if successful, NotFound if file doesn't exist</returns>
+        /// <returns>Updated medical file if successful, NotFound if file doesn't exist</returns>
         [HttpPut("{id}")]
         public async Task<IActionResult> Update(int id, [FromBody] MedicalFileDto dto)
         {
@@ -83,7 +83,10 @@ namespace BetterHealthCareAPI.Controllers
             }
             var updated = await _service.UpdateAsync(id, dto);
             if (!updated) return NotFound();
-            return NoContent();
+            
+            // Fetch and return the updated medical file
+            var updatedFile = await _service.GetByIdAsync(id);
+            return Ok(updatedFile);
         }
 
         /// <summary>

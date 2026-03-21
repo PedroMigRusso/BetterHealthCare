@@ -28,6 +28,7 @@ namespace BetterHealthCareAPI.Application
             var dto = actions.Select(a => new PatientActionDto
             {
                 Id = a.Id,
+                PatientId = a.PatientId,
                 DateOfProcedure = a.DateOfProcedure,
                 FilesId = a.FilesId,
                 Procedure = new ProcedureDto
@@ -83,6 +84,7 @@ namespace BetterHealthCareAPI.Application
             return new PatientActionDto
             {
                 Id = entity.Id,
+                PatientId = entity.PatientId,
                 DateOfProcedure = entity.DateOfProcedure,
                 FilesId = entity.FilesId,
                 Procedure = new ProcedureDto
