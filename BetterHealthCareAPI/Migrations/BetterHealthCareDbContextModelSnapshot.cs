@@ -17,6 +17,2487 @@ namespace BetterHealthCareAPI.Migrations
 #pragma warning disable 612, 618
             modelBuilder.HasAnnotation("ProductVersion", "9.0.6");
 
+            modelBuilder.Entity("BetterHealthCareAPI.Domain.Models.Episode", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("CreatedById")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("Date")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("HealthProblemId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("PatientId")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CreatedById");
+
+                    b.HasIndex("HealthProblemId");
+
+                    b.HasIndex("PatientId");
+
+                    b.ToTable("Episodes");
+                });
+
+            modelBuilder.Entity("BetterHealthCareAPI.Domain.Models.HealthProblem", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("IcpcCode")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("PatientId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("StartDate")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("IcpcCode");
+
+                    b.HasIndex("PatientId");
+
+                    b.ToTable("HealthProblems");
+                });
+
+            modelBuilder.Entity("BetterHealthCareAPI.Domain.Models.HealthProfessional", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("CardNumber")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Role")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("HealthProfessionals");
+                });
+
+            modelBuilder.Entity("BetterHealthCareAPI.Domain.Models.Icpc", b =>
+                {
+                    b.Property<string>("Code")
+                        .HasColumnType("TEXT");
+
+                    b.Property<char>("Category")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Code");
+
+                    b.ToTable("IcpcCodes");
+
+                    b.HasData(
+                        new
+                        {
+                            Code = "A01",
+                            Category = 'A',
+                            Description = "Pain general/multiple sites"
+                        },
+                        new
+                        {
+                            Code = "A02",
+                            Category = 'A',
+                            Description = "Chills"
+                        },
+                        new
+                        {
+                            Code = "A03",
+                            Category = 'A',
+                            Description = "Fever"
+                        },
+                        new
+                        {
+                            Code = "A04",
+                            Category = 'A',
+                            Description = "Weakness/tiredness general"
+                        },
+                        new
+                        {
+                            Code = "A06",
+                            Category = 'A',
+                            Description = "Fainting/syncope"
+                        },
+                        new
+                        {
+                            Code = "A10",
+                            Category = 'A',
+                            Description = "Chest pain general"
+                        },
+                        new
+                        {
+                            Code = "A11",
+                            Category = 'A',
+                            Description = "Chest pain NOS"
+                        },
+                        new
+                        {
+                            Code = "A70",
+                            Category = 'A',
+                            Description = "Tuberculosis"
+                        },
+                        new
+                        {
+                            Code = "A76",
+                            Category = 'A',
+                            Description = "Viral disease NOS"
+                        },
+                        new
+                        {
+                            Code = "A78",
+                            Category = 'A',
+                            Description = "Infectious disease NOS"
+                        },
+                        new
+                        {
+                            Code = "A80",
+                            Category = 'A',
+                            Description = "Trauma/injury NOS"
+                        },
+                        new
+                        {
+                            Code = "A90",
+                            Category = 'A',
+                            Description = "Congenital anomaly NOS"
+                        },
+                        new
+                        {
+                            Code = "A91",
+                            Category = 'A',
+                            Description = "Abnormal result investigation NOS"
+                        },
+                        new
+                        {
+                            Code = "A97",
+                            Category = 'A',
+                            Description = "No disease"
+                        },
+                        new
+                        {
+                            Code = "B02",
+                            Category = 'B',
+                            Description = "Lymph gland(s) enlarged/painful"
+                        },
+                        new
+                        {
+                            Code = "B04",
+                            Category = 'B',
+                            Description = "Blood symptom/complaint NOS"
+                        },
+                        new
+                        {
+                            Code = "B70",
+                            Category = 'B',
+                            Description = "Leukaemia"
+                        },
+                        new
+                        {
+                            Code = "B71",
+                            Category = 'B',
+                            Description = "Lymphoma"
+                        },
+                        new
+                        {
+                            Code = "B72",
+                            Category = 'B',
+                            Description = "Hodgkin's disease"
+                        },
+                        new
+                        {
+                            Code = "B73",
+                            Category = 'B',
+                            Description = "Leukaemia"
+                        },
+                        new
+                        {
+                            Code = "B74",
+                            Category = 'B',
+                            Description = "Malignant neoplasm blood NOS"
+                        },
+                        new
+                        {
+                            Code = "B75",
+                            Category = 'B',
+                            Description = "Benign neoplasm blood/lymph"
+                        },
+                        new
+                        {
+                            Code = "B76",
+                            Category = 'B',
+                            Description = "Hereditary haemolytic anaemia"
+                        },
+                        new
+                        {
+                            Code = "B77",
+                            Category = 'B',
+                            Description = "Sickle-cell anaemia"
+                        },
+                        new
+                        {
+                            Code = "B78",
+                            Category = 'B',
+                            Description = "Hereditary bleeding disorder"
+                        },
+                        new
+                        {
+                            Code = "B80",
+                            Category = 'B',
+                            Description = "Iron deficiency anaemia"
+                        },
+                        new
+                        {
+                            Code = "B81",
+                            Category = 'B',
+                            Description = "Anaemia vitamin B12/folate deficiency"
+                        },
+                        new
+                        {
+                            Code = "B82",
+                            Category = 'B',
+                            Description = "Anaemia other/NOS"
+                        },
+                        new
+                        {
+                            Code = "B83",
+                            Category = 'B',
+                            Description = "Purpura/coagulation defect"
+                        },
+                        new
+                        {
+                            Code = "B87",
+                            Category = 'B',
+                            Description = "Spleen disease"
+                        },
+                        new
+                        {
+                            Code = "B90",
+                            Category = 'B',
+                            Description = "HIV-infection/AIDS"
+                        },
+                        new
+                        {
+                            Code = "B99",
+                            Category = 'B',
+                            Description = "Blood/immune disease NOS"
+                        },
+                        new
+                        {
+                            Code = "D01",
+                            Category = 'D',
+                            Description = "Abdominal pain/cramps general"
+                        },
+                        new
+                        {
+                            Code = "D02",
+                            Category = 'D',
+                            Description = "Abdominal pain epigastric"
+                        },
+                        new
+                        {
+                            Code = "D03",
+                            Category = 'D',
+                            Description = "Heartburn"
+                        },
+                        new
+                        {
+                            Code = "D06",
+                            Category = 'D',
+                            Description = "Abdominal pain localised NOS"
+                        },
+                        new
+                        {
+                            Code = "D10",
+                            Category = 'D',
+                            Description = "Vomiting"
+                        },
+                        new
+                        {
+                            Code = "D11",
+                            Category = 'D',
+                            Description = "Diarrhoea"
+                        },
+                        new
+                        {
+                            Code = "D13",
+                            Category = 'D',
+                            Description = "Jaundice"
+                        },
+                        new
+                        {
+                            Code = "D14",
+                            Category = 'D',
+                            Description = "Rectal/anal pain"
+                        },
+                        new
+                        {
+                            Code = "D19",
+                            Category = 'D',
+                            Description = "Teeth/gum symptom/complaint"
+                        },
+                        new
+                        {
+                            Code = "D70",
+                            Category = 'D',
+                            Description = "Gastrointestinal infection"
+                        },
+                        new
+                        {
+                            Code = "D73",
+                            Category = 'D',
+                            Description = "Malignant neoplasm colon/rectum"
+                        },
+                        new
+                        {
+                            Code = "D74",
+                            Category = 'D',
+                            Description = "Malignant neoplasm stomach"
+                        },
+                        new
+                        {
+                            Code = "D80",
+                            Category = 'D',
+                            Description = "Mouth/tongue/lip disease"
+                        },
+                        new
+                        {
+                            Code = "D84",
+                            Category = 'D',
+                            Description = "Oesophageal disease"
+                        },
+                        new
+                        {
+                            Code = "D85",
+                            Category = 'D',
+                            Description = "Duodenal ulcer"
+                        },
+                        new
+                        {
+                            Code = "D86",
+                            Category = 'D',
+                            Description = "Peptic ulcer NOS"
+                        },
+                        new
+                        {
+                            Code = "D87",
+                            Category = 'D',
+                            Description = "Stomach function disorder"
+                        },
+                        new
+                        {
+                            Code = "D90",
+                            Category = 'D',
+                            Description = "Hernia inguinal"
+                        },
+                        new
+                        {
+                            Code = "D91",
+                            Category = 'D',
+                            Description = "Hernia hiatus"
+                        },
+                        new
+                        {
+                            Code = "D92",
+                            Category = 'D',
+                            Description = "Diverticular disease"
+                        },
+                        new
+                        {
+                            Code = "D93",
+                            Category = 'D',
+                            Description = "Irritable bowel syndrome"
+                        },
+                        new
+                        {
+                            Code = "D94",
+                            Category = 'D',
+                            Description = "Chronic enteritis/ulcerative colitis"
+                        },
+                        new
+                        {
+                            Code = "D95",
+                            Category = 'D',
+                            Description = "Anal fissure/perianal abscess"
+                        },
+                        new
+                        {
+                            Code = "D96",
+                            Category = 'D',
+                            Description = "Worms/other intestinal parasites"
+                        },
+                        new
+                        {
+                            Code = "D97",
+                            Category = 'D',
+                            Description = "Liver disease NOS"
+                        },
+                        new
+                        {
+                            Code = "D98",
+                            Category = 'D',
+                            Description = "Cholecystitis/cholelithiasis"
+                        },
+                        new
+                        {
+                            Code = "D99",
+                            Category = 'D',
+                            Description = "Digestive disease NOS"
+                        },
+                        new
+                        {
+                            Code = "F01",
+                            Category = 'F',
+                            Description = "Eye pain"
+                        },
+                        new
+                        {
+                            Code = "F02",
+                            Category = 'F',
+                            Description = "Red eye"
+                        },
+                        new
+                        {
+                            Code = "F03",
+                            Category = 'F',
+                            Description = "Eye discharge"
+                        },
+                        new
+                        {
+                            Code = "F05",
+                            Category = 'F',
+                            Description = "Visual disturbance"
+                        },
+                        new
+                        {
+                            Code = "F70",
+                            Category = 'F',
+                            Description = "Conjunctivitis"
+                        },
+                        new
+                        {
+                            Code = "F71",
+                            Category = 'F',
+                            Description = "Malignant neoplasm eye/adnexa"
+                        },
+                        new
+                        {
+                            Code = "F73",
+                            Category = 'F',
+                            Description = "Glaucoma"
+                        },
+                        new
+                        {
+                            Code = "F74",
+                            Category = 'F',
+                            Description = "Cataract"
+                        },
+                        new
+                        {
+                            Code = "F75",
+                            Category = 'F',
+                            Description = "Retinal disorder"
+                        },
+                        new
+                        {
+                            Code = "F91",
+                            Category = 'F',
+                            Description = "Refractive error"
+                        },
+                        new
+                        {
+                            Code = "F92",
+                            Category = 'F',
+                            Description = "Cataract"
+                        },
+                        new
+                        {
+                            Code = "F99",
+                            Category = 'F',
+                            Description = "Eye/adnexa disease NOS"
+                        },
+                        new
+                        {
+                            Code = "H01",
+                            Category = 'H',
+                            Description = "Ear pain/earache"
+                        },
+                        new
+                        {
+                            Code = "H02",
+                            Category = 'H',
+                            Description = "Hearing complaint"
+                        },
+                        new
+                        {
+                            Code = "H03",
+                            Category = 'H',
+                            Description = "Tinnitus"
+                        },
+                        new
+                        {
+                            Code = "H05",
+                            Category = 'H',
+                            Description = "Ear discharge"
+                        },
+                        new
+                        {
+                            Code = "H70",
+                            Category = 'H',
+                            Description = "Otitis externa"
+                        },
+                        new
+                        {
+                            Code = "H71",
+                            Category = 'H',
+                            Description = "Acute otitis media"
+                        },
+                        new
+                        {
+                            Code = "H72",
+                            Category = 'H',
+                            Description = "Serous otitis media"
+                        },
+                        new
+                        {
+                            Code = "H74",
+                            Category = 'H',
+                            Description = "Chronic otitis media"
+                        },
+                        new
+                        {
+                            Code = "H81",
+                            Category = 'H',
+                            Description = "Excessive ear wax"
+                        },
+                        new
+                        {
+                            Code = "H82",
+                            Category = 'H',
+                            Description = "Vertiginous syndrome"
+                        },
+                        new
+                        {
+                            Code = "H83",
+                            Category = 'H',
+                            Description = "Eustachian tube dysfunction"
+                        },
+                        new
+                        {
+                            Code = "H99",
+                            Category = 'H',
+                            Description = "Ear disease NOS"
+                        },
+                        new
+                        {
+                            Code = "K01",
+                            Category = 'K',
+                            Description = "Heart pain"
+                        },
+                        new
+                        {
+                            Code = "K02",
+                            Category = 'K',
+                            Description = "Pressure/tightness of heart"
+                        },
+                        new
+                        {
+                            Code = "K03",
+                            Category = 'K',
+                            Description = "Cardiovascular pain NOS"
+                        },
+                        new
+                        {
+                            Code = "K04",
+                            Category = 'K',
+                            Description = "Palpitations/awareness of heart"
+                        },
+                        new
+                        {
+                            Code = "K05",
+                            Category = 'K',
+                            Description = "Irregular heartbeat"
+                        },
+                        new
+                        {
+                            Code = "K06",
+                            Category = 'K',
+                            Description = "Prominent veins"
+                        },
+                        new
+                        {
+                            Code = "K22",
+                            Category = 'K',
+                            Description = "Risk factor cardiovascular disease"
+                        },
+                        new
+                        {
+                            Code = "K70",
+                            Category = 'K',
+                            Description = "Infection of circulatory system"
+                        },
+                        new
+                        {
+                            Code = "K74",
+                            Category = 'K',
+                            Description = "Ischaemic heart disease without angina"
+                        },
+                        new
+                        {
+                            Code = "K75",
+                            Category = 'K',
+                            Description = "Acute myocardial infarction"
+                        },
+                        new
+                        {
+                            Code = "K76",
+                            Category = 'K',
+                            Description = "Ischaemic heart disease NOS"
+                        },
+                        new
+                        {
+                            Code = "K77",
+                            Category = 'K',
+                            Description = "Heart failure"
+                        },
+                        new
+                        {
+                            Code = "K78",
+                            Category = 'K',
+                            Description = "Atrial fibrillation/flutter"
+                        },
+                        new
+                        {
+                            Code = "K80",
+                            Category = 'K',
+                            Description = "Cardiac arrhythmia NOS"
+                        },
+                        new
+                        {
+                            Code = "K81",
+                            Category = 'K',
+                            Description = "Heart murmur NOS"
+                        },
+                        new
+                        {
+                            Code = "K82",
+                            Category = 'K',
+                            Description = "Pulmonary heart disease"
+                        },
+                        new
+                        {
+                            Code = "K83",
+                            Category = 'K',
+                            Description = "Heart valve disease NOS"
+                        },
+                        new
+                        {
+                            Code = "K84",
+                            Category = 'K',
+                            Description = "Heart disease NOS"
+                        },
+                        new
+                        {
+                            Code = "K85",
+                            Category = 'K',
+                            Description = "Elevated blood pressure"
+                        },
+                        new
+                        {
+                            Code = "K86",
+                            Category = 'K',
+                            Description = "Hypertension uncomplicated"
+                        },
+                        new
+                        {
+                            Code = "K87",
+                            Category = 'K',
+                            Description = "Hypertension complicated"
+                        },
+                        new
+                        {
+                            Code = "K88",
+                            Category = 'K',
+                            Description = "Postural hypotension"
+                        },
+                        new
+                        {
+                            Code = "K89",
+                            Category = 'K',
+                            Description = "Transient cerebral ischaemia"
+                        },
+                        new
+                        {
+                            Code = "K90",
+                            Category = 'K',
+                            Description = "Stroke/cerebrovascular accident"
+                        },
+                        new
+                        {
+                            Code = "K91",
+                            Category = 'K',
+                            Description = "Cerebrovascular disease NOS"
+                        },
+                        new
+                        {
+                            Code = "K92",
+                            Category = 'K',
+                            Description = "Atherosclerosis/peripheral vascular disease"
+                        },
+                        new
+                        {
+                            Code = "K93",
+                            Category = 'K',
+                            Description = "Pulmonary embolism"
+                        },
+                        new
+                        {
+                            Code = "K94",
+                            Category = 'K',
+                            Description = "Phlebitis/thrombophlebitis"
+                        },
+                        new
+                        {
+                            Code = "K95",
+                            Category = 'K',
+                            Description = "Varicose veins of leg"
+                        },
+                        new
+                        {
+                            Code = "K96",
+                            Category = 'K',
+                            Description = "Haemorrhoids"
+                        },
+                        new
+                        {
+                            Code = "K99",
+                            Category = 'K',
+                            Description = "Cardiovascular disease NOS"
+                        },
+                        new
+                        {
+                            Code = "L01",
+                            Category = 'L',
+                            Description = "Neck symptom/complaint"
+                        },
+                        new
+                        {
+                            Code = "L02",
+                            Category = 'L',
+                            Description = "Back symptom/complaint"
+                        },
+                        new
+                        {
+                            Code = "L03",
+                            Category = 'L',
+                            Description = "Low back symptom/complaint"
+                        },
+                        new
+                        {
+                            Code = "L04",
+                            Category = 'L',
+                            Description = "Chest symptom/complaint musculoskeletal"
+                        },
+                        new
+                        {
+                            Code = "L05",
+                            Category = 'L',
+                            Description = "Flank/axilla symptom/complaint"
+                        },
+                        new
+                        {
+                            Code = "L13",
+                            Category = 'L',
+                            Description = "Hip symptom/complaint"
+                        },
+                        new
+                        {
+                            Code = "L14",
+                            Category = 'L',
+                            Description = "Leg/thigh symptom/complaint"
+                        },
+                        new
+                        {
+                            Code = "L15",
+                            Category = 'L',
+                            Description = "Knee symptom/complaint"
+                        },
+                        new
+                        {
+                            Code = "L16",
+                            Category = 'L',
+                            Description = "Ankle symptom/complaint"
+                        },
+                        new
+                        {
+                            Code = "L17",
+                            Category = 'L',
+                            Description = "Foot/toe symptom/complaint"
+                        },
+                        new
+                        {
+                            Code = "L70",
+                            Category = 'L',
+                            Description = "Infections musculoskeletal"
+                        },
+                        new
+                        {
+                            Code = "L74",
+                            Category = 'L',
+                            Description = "Osteoarthritis of spine"
+                        },
+                        new
+                        {
+                            Code = "L83",
+                            Category = 'L',
+                            Description = "Neck syndrome"
+                        },
+                        new
+                        {
+                            Code = "L84",
+                            Category = 'L',
+                            Description = "Back syndrome without radiating pain"
+                        },
+                        new
+                        {
+                            Code = "L86",
+                            Category = 'L',
+                            Description = "Back syndrome with radiating pain"
+                        },
+                        new
+                        {
+                            Code = "L87",
+                            Category = 'L',
+                            Description = "Bursitis/tendinitis/synovitis NOS"
+                        },
+                        new
+                        {
+                            Code = "L88",
+                            Category = 'L',
+                            Description = "Rheumatoid/seropositive arthritis"
+                        },
+                        new
+                        {
+                            Code = "L89",
+                            Category = 'L',
+                            Description = "Osteoarthritis other"
+                        },
+                        new
+                        {
+                            Code = "L91",
+                            Category = 'L',
+                            Description = "Fracture tibia/fibula"
+                        },
+                        new
+                        {
+                            Code = "L95",
+                            Category = 'L',
+                            Description = "Osteoporosis"
+                        },
+                        new
+                        {
+                            Code = "L99",
+                            Category = 'L',
+                            Description = "Musculoskeletal disease NOS"
+                        },
+                        new
+                        {
+                            Code = "N01",
+                            Category = 'N',
+                            Description = "Headache"
+                        },
+                        new
+                        {
+                            Code = "N02",
+                            Category = 'N',
+                            Description = "Tension headache"
+                        },
+                        new
+                        {
+                            Code = "N03",
+                            Category = 'N',
+                            Description = "Pain face"
+                        },
+                        new
+                        {
+                            Code = "N04",
+                            Category = 'N',
+                            Description = "Restless legs"
+                        },
+                        new
+                        {
+                            Code = "N05",
+                            Category = 'N',
+                            Description = "Tingling fingers/feet/toes"
+                        },
+                        new
+                        {
+                            Code = "N06",
+                            Category = 'N',
+                            Description = "Sensation disturbance NOS"
+                        },
+                        new
+                        {
+                            Code = "N07",
+                            Category = 'N',
+                            Description = "Convulsion/seizure"
+                        },
+                        new
+                        {
+                            Code = "N17",
+                            Category = 'N',
+                            Description = "Vertigo/dizziness"
+                        },
+                        new
+                        {
+                            Code = "N70",
+                            Category = 'N',
+                            Description = "Poliomyelitis"
+                        },
+                        new
+                        {
+                            Code = "N71",
+                            Category = 'N',
+                            Description = "Meningitis/encephalitis"
+                        },
+                        new
+                        {
+                            Code = "N72",
+                            Category = 'N',
+                            Description = "Tetanus"
+                        },
+                        new
+                        {
+                            Code = "N73",
+                            Category = 'N',
+                            Description = "Neurosyphilis"
+                        },
+                        new
+                        {
+                            Code = "N74",
+                            Category = 'N',
+                            Description = "Peripheral neuritis/neuropathy"
+                        },
+                        new
+                        {
+                            Code = "N80",
+                            Category = 'N',
+                            Description = "Concussion"
+                        },
+                        new
+                        {
+                            Code = "N85",
+                            Category = 'N',
+                            Description = "Epilepsy"
+                        },
+                        new
+                        {
+                            Code = "N86",
+                            Category = 'N',
+                            Description = "Multiple sclerosis"
+                        },
+                        new
+                        {
+                            Code = "N87",
+                            Category = 'N',
+                            Description = "Parkinson's disease"
+                        },
+                        new
+                        {
+                            Code = "N89",
+                            Category = 'N',
+                            Description = "Migraine"
+                        },
+                        new
+                        {
+                            Code = "N90",
+                            Category = 'N',
+                            Description = "Cluster headache"
+                        },
+                        new
+                        {
+                            Code = "N91",
+                            Category = 'N',
+                            Description = "Facial paralysis/Bell's palsy"
+                        },
+                        new
+                        {
+                            Code = "N92",
+                            Category = 'N',
+                            Description = "Trigeminal neuralgia"
+                        },
+                        new
+                        {
+                            Code = "N93",
+                            Category = 'N',
+                            Description = "Carpal tunnel syndrome"
+                        },
+                        new
+                        {
+                            Code = "N94",
+                            Category = 'N',
+                            Description = "Peripheral neuritis NOS"
+                        },
+                        new
+                        {
+                            Code = "N95",
+                            Category = 'N',
+                            Description = "Tension headache"
+                        },
+                        new
+                        {
+                            Code = "N99",
+                            Category = 'N',
+                            Description = "Neurological disease NOS"
+                        },
+                        new
+                        {
+                            Code = "P01",
+                            Category = 'P',
+                            Description = "Feeling anxious/nervous/tense"
+                        },
+                        new
+                        {
+                            Code = "P02",
+                            Category = 'P',
+                            Description = "Acute stress reaction"
+                        },
+                        new
+                        {
+                            Code = "P03",
+                            Category = 'P',
+                            Description = "Feeling depressed"
+                        },
+                        new
+                        {
+                            Code = "P04",
+                            Category = 'P',
+                            Description = "Feeling/behaving irritable/angry"
+                        },
+                        new
+                        {
+                            Code = "P06",
+                            Category = 'P',
+                            Description = "Sleep disturbance"
+                        },
+                        new
+                        {
+                            Code = "P07",
+                            Category = 'P',
+                            Description = "Sexual desire reduced"
+                        },
+                        new
+                        {
+                            Code = "P10",
+                            Category = 'P',
+                            Description = "Stuttering/stammering"
+                        },
+                        new
+                        {
+                            Code = "P15",
+                            Category = 'P',
+                            Description = "Chronic alcohol abuse"
+                        },
+                        new
+                        {
+                            Code = "P16",
+                            Category = 'P',
+                            Description = "Acute alcohol abuse"
+                        },
+                        new
+                        {
+                            Code = "P17",
+                            Category = 'P',
+                            Description = "Tobacco abuse"
+                        },
+                        new
+                        {
+                            Code = "P18",
+                            Category = 'P',
+                            Description = "Medication abuse"
+                        },
+                        new
+                        {
+                            Code = "P19",
+                            Category = 'P',
+                            Description = "Drug abuse NOS"
+                        },
+                        new
+                        {
+                            Code = "P70",
+                            Category = 'P',
+                            Description = "Dementia"
+                        },
+                        new
+                        {
+                            Code = "P71",
+                            Category = 'P',
+                            Description = "Organic psychosis NOS"
+                        },
+                        new
+                        {
+                            Code = "P72",
+                            Category = 'P',
+                            Description = "Schizophrenia"
+                        },
+                        new
+                        {
+                            Code = "P73",
+                            Category = 'P',
+                            Description = "Affective psychosis"
+                        },
+                        new
+                        {
+                            Code = "P74",
+                            Category = 'P',
+                            Description = "Anxiety disorder/anxiety state"
+                        },
+                        new
+                        {
+                            Code = "P75",
+                            Category = 'P',
+                            Description = "Somatisation disorder"
+                        },
+                        new
+                        {
+                            Code = "P76",
+                            Category = 'P',
+                            Description = "Depressive disorder"
+                        },
+                        new
+                        {
+                            Code = "P79",
+                            Category = 'P',
+                            Description = "Phobia/compulsive disorder"
+                        },
+                        new
+                        {
+                            Code = "P80",
+                            Category = 'P',
+                            Description = "Personality disorder"
+                        },
+                        new
+                        {
+                            Code = "P81",
+                            Category = 'P',
+                            Description = "Hyperkinetic disorder"
+                        },
+                        new
+                        {
+                            Code = "P82",
+                            Category = 'P',
+                            Description = "Post-traumatic stress disorder"
+                        },
+                        new
+                        {
+                            Code = "P85",
+                            Category = 'P',
+                            Description = "Mental retardation"
+                        },
+                        new
+                        {
+                            Code = "P98",
+                            Category = 'P',
+                            Description = "Psychosis NOS"
+                        },
+                        new
+                        {
+                            Code = "P99",
+                            Category = 'P',
+                            Description = "Psychological disorder NOS"
+                        },
+                        new
+                        {
+                            Code = "R01",
+                            Category = 'R',
+                            Description = "Pain respiratory system"
+                        },
+                        new
+                        {
+                            Code = "R02",
+                            Category = 'R',
+                            Description = "Shortness of breath/dyspnoea"
+                        },
+                        new
+                        {
+                            Code = "R03",
+                            Category = 'R',
+                            Description = "Wheezing"
+                        },
+                        new
+                        {
+                            Code = "R04",
+                            Category = 'R',
+                            Description = "Breathing problem NOS"
+                        },
+                        new
+                        {
+                            Code = "R05",
+                            Category = 'R',
+                            Description = "Cough"
+                        },
+                        new
+                        {
+                            Code = "R06",
+                            Category = 'R',
+                            Description = "Nose bleed/epistaxis"
+                        },
+                        new
+                        {
+                            Code = "R07",
+                            Category = 'R',
+                            Description = "Sneezing/nasal congestion"
+                        },
+                        new
+                        {
+                            Code = "R08",
+                            Category = 'R',
+                            Description = "Nasal symptom NOS"
+                        },
+                        new
+                        {
+                            Code = "R09",
+                            Category = 'R',
+                            Description = "Sinus symptom/complaint"
+                        },
+                        new
+                        {
+                            Code = "R21",
+                            Category = 'R',
+                            Description = "Throat symptom/complaint"
+                        },
+                        new
+                        {
+                            Code = "R25",
+                            Category = 'R',
+                            Description = "Sputum/phlegm abnormal"
+                        },
+                        new
+                        {
+                            Code = "R70",
+                            Category = 'R',
+                            Description = "Upper respiratory infection acute"
+                        },
+                        new
+                        {
+                            Code = "R71",
+                            Category = 'R',
+                            Description = "Whooping cough"
+                        },
+                        new
+                        {
+                            Code = "R72",
+                            Category = 'R',
+                            Description = "Strep throat"
+                        },
+                        new
+                        {
+                            Code = "R74",
+                            Category = 'R',
+                            Description = "Upper respiratory infection chronic"
+                        },
+                        new
+                        {
+                            Code = "R75",
+                            Category = 'R',
+                            Description = "Sinusitis acute/chronic"
+                        },
+                        new
+                        {
+                            Code = "R76",
+                            Category = 'R',
+                            Description = "Tonsillitis acute"
+                        },
+                        new
+                        {
+                            Code = "R77",
+                            Category = 'R',
+                            Description = "Laryngitis/tracheitis acute"
+                        },
+                        new
+                        {
+                            Code = "R78",
+                            Category = 'R',
+                            Description = "Acute bronchitis/bronchiolitis"
+                        },
+                        new
+                        {
+                            Code = "R79",
+                            Category = 'R',
+                            Description = "Chronic bronchitis"
+                        },
+                        new
+                        {
+                            Code = "R80",
+                            Category = 'R',
+                            Description = "Influenza"
+                        },
+                        new
+                        {
+                            Code = "R81",
+                            Category = 'R',
+                            Description = "Pneumonia"
+                        },
+                        new
+                        {
+                            Code = "R82",
+                            Category = 'R',
+                            Description = "Pleurisy/pleural effusion"
+                        },
+                        new
+                        {
+                            Code = "R83",
+                            Category = 'R',
+                            Description = "Respiratory infection NOS"
+                        },
+                        new
+                        {
+                            Code = "R84",
+                            Category = 'R',
+                            Description = "Malignant neoplasm bronchus/lung"
+                        },
+                        new
+                        {
+                            Code = "R95",
+                            Category = 'R',
+                            Description = "Chronic obstructive pulmonary disease"
+                        },
+                        new
+                        {
+                            Code = "R96",
+                            Category = 'R',
+                            Description = "Asthma"
+                        },
+                        new
+                        {
+                            Code = "R99",
+                            Category = 'R',
+                            Description = "Respiratory disease NOS"
+                        },
+                        new
+                        {
+                            Code = "S01",
+                            Category = 'S',
+                            Description = "Skin pain"
+                        },
+                        new
+                        {
+                            Code = "S02",
+                            Category = 'S',
+                            Description = "Pruritus"
+                        },
+                        new
+                        {
+                            Code = "S03",
+                            Category = 'S',
+                            Description = "Warts"
+                        },
+                        new
+                        {
+                            Code = "S04",
+                            Category = 'S',
+                            Description = "Lump/swelling localised skin"
+                        },
+                        new
+                        {
+                            Code = "S05",
+                            Category = 'S',
+                            Description = "Lumps/swellings generalised skin"
+                        },
+                        new
+                        {
+                            Code = "S06",
+                            Category = 'S',
+                            Description = "Rash localised"
+                        },
+                        new
+                        {
+                            Code = "S07",
+                            Category = 'S',
+                            Description = "Rash generalised"
+                        },
+                        new
+                        {
+                            Code = "S08",
+                            Category = 'S',
+                            Description = "Skin colour change"
+                        },
+                        new
+                        {
+                            Code = "S70",
+                            Category = 'S',
+                            Description = "Herpes zoster"
+                        },
+                        new
+                        {
+                            Code = "S71",
+                            Category = 'S',
+                            Description = "Herpes simplex"
+                        },
+                        new
+                        {
+                            Code = "S72",
+                            Category = 'S',
+                            Description = "Scabies/other acariasis"
+                        },
+                        new
+                        {
+                            Code = "S74",
+                            Category = 'S',
+                            Description = "Dermatomycosis"
+                        },
+                        new
+                        {
+                            Code = "S75",
+                            Category = 'S',
+                            Description = "Molluscum contagiosum"
+                        },
+                        new
+                        {
+                            Code = "S76",
+                            Category = 'S',
+                            Description = "Skin infection NOS"
+                        },
+                        new
+                        {
+                            Code = "S77",
+                            Category = 'S',
+                            Description = "Malignant neoplasm skin"
+                        },
+                        new
+                        {
+                            Code = "S79",
+                            Category = 'S',
+                            Description = "Benign neoplasm skin"
+                        },
+                        new
+                        {
+                            Code = "S80",
+                            Category = 'S',
+                            Description = "Sunburn"
+                        },
+                        new
+                        {
+                            Code = "S82",
+                            Category = 'S',
+                            Description = "Eczema contact/allergic"
+                        },
+                        new
+                        {
+                            Code = "S83",
+                            Category = 'S',
+                            Description = "Eczema NOS"
+                        },
+                        new
+                        {
+                            Code = "S84",
+                            Category = 'S',
+                            Description = "Psoriasis"
+                        },
+                        new
+                        {
+                            Code = "S85",
+                            Category = 'S',
+                            Description = "Seborrhoeic dermatitis"
+                        },
+                        new
+                        {
+                            Code = "S86",
+                            Category = 'S',
+                            Description = "Acne"
+                        },
+                        new
+                        {
+                            Code = "S87",
+                            Category = 'S',
+                            Description = "Chronic ulcer skin"
+                        },
+                        new
+                        {
+                            Code = "S88",
+                            Category = 'S',
+                            Description = "Urticaria"
+                        },
+                        new
+                        {
+                            Code = "S89",
+                            Category = 'S',
+                            Description = "Sweat gland disease"
+                        },
+                        new
+                        {
+                            Code = "S91",
+                            Category = 'S',
+                            Description = "Alopecia/hair loss"
+                        },
+                        new
+                        {
+                            Code = "S92",
+                            Category = 'S',
+                            Description = "Ingrown nail"
+                        },
+                        new
+                        {
+                            Code = "S99",
+                            Category = 'S',
+                            Description = "Skin disease NOS"
+                        },
+                        new
+                        {
+                            Code = "T01",
+                            Category = 'T',
+                            Description = "Excessive thirst"
+                        },
+                        new
+                        {
+                            Code = "T02",
+                            Category = 'T',
+                            Description = "Excessive appetite"
+                        },
+                        new
+                        {
+                            Code = "T03",
+                            Category = 'T',
+                            Description = "Loss of appetite"
+                        },
+                        new
+                        {
+                            Code = "T04",
+                            Category = 'T',
+                            Description = "Feeding problem of adult"
+                        },
+                        new
+                        {
+                            Code = "T05",
+                            Category = 'T',
+                            Description = "Feeding problem of infant/child"
+                        },
+                        new
+                        {
+                            Code = "T07",
+                            Category = 'T',
+                            Description = "Weight gain"
+                        },
+                        new
+                        {
+                            Code = "T08",
+                            Category = 'T',
+                            Description = "Weight loss"
+                        },
+                        new
+                        {
+                            Code = "T10",
+                            Category = 'T',
+                            Description = "Growth concern"
+                        },
+                        new
+                        {
+                            Code = "T70",
+                            Category = 'T',
+                            Description = "Endocrine infection"
+                        },
+                        new
+                        {
+                            Code = "T71",
+                            Category = 'T',
+                            Description = "Malignant neoplasm thyroid"
+                        },
+                        new
+                        {
+                            Code = "T78",
+                            Category = 'T',
+                            Description = "Thyroid disease NOS"
+                        },
+                        new
+                        {
+                            Code = "T80",
+                            Category = 'T',
+                            Description = "Congenital anomaly endocrine"
+                        },
+                        new
+                        {
+                            Code = "T81",
+                            Category = 'T',
+                            Description = "Goitre"
+                        },
+                        new
+                        {
+                            Code = "T82",
+                            Category = 'T',
+                            Description = "Obesity"
+                        },
+                        new
+                        {
+                            Code = "T83",
+                            Category = 'T',
+                            Description = "Overweight"
+                        },
+                        new
+                        {
+                            Code = "T85",
+                            Category = 'T',
+                            Description = "Hyperthyroidism/thyrotoxicosis"
+                        },
+                        new
+                        {
+                            Code = "T86",
+                            Category = 'T',
+                            Description = "Hypothyroidism/myxoedema"
+                        },
+                        new
+                        {
+                            Code = "T89",
+                            Category = 'T',
+                            Description = "Diabetes insulin dependent"
+                        },
+                        new
+                        {
+                            Code = "T90",
+                            Category = 'T',
+                            Description = "Diabetes non-insulin dependent"
+                        },
+                        new
+                        {
+                            Code = "T91",
+                            Category = 'T',
+                            Description = "Vitamin/nutritional deficiency"
+                        },
+                        new
+                        {
+                            Code = "T92",
+                            Category = 'T',
+                            Description = "Gout"
+                        },
+                        new
+                        {
+                            Code = "T93",
+                            Category = 'T',
+                            Description = "Lipid disorder"
+                        },
+                        new
+                        {
+                            Code = "T99",
+                            Category = 'T',
+                            Description = "Endocrine/metabolic disease NOS"
+                        },
+                        new
+                        {
+                            Code = "U01",
+                            Category = 'U',
+                            Description = "Dysuria/painful urination"
+                        },
+                        new
+                        {
+                            Code = "U02",
+                            Category = 'U',
+                            Description = "Urinary frequency/urgency"
+                        },
+                        new
+                        {
+                            Code = "U04",
+                            Category = 'U',
+                            Description = "Incontinence urine"
+                        },
+                        new
+                        {
+                            Code = "U05",
+                            Category = 'U',
+                            Description = "Urinary problem NOS"
+                        },
+                        new
+                        {
+                            Code = "U06",
+                            Category = 'U',
+                            Description = "Haematuria"
+                        },
+                        new
+                        {
+                            Code = "U07",
+                            Category = 'U',
+                            Description = "Urine symptom/complaint NOS"
+                        },
+                        new
+                        {
+                            Code = "U13",
+                            Category = 'U',
+                            Description = "Prostate symptom"
+                        },
+                        new
+                        {
+                            Code = "U70",
+                            Category = 'U',
+                            Description = "Pyelonephritis/pyelitis"
+                        },
+                        new
+                        {
+                            Code = "U71",
+                            Category = 'U',
+                            Description = "Cystitis/urinary infection NOS"
+                        },
+                        new
+                        {
+                            Code = "U75",
+                            Category = 'U',
+                            Description = "Malignant neoplasm kidney"
+                        },
+                        new
+                        {
+                            Code = "U76",
+                            Category = 'U',
+                            Description = "Malignant neoplasm bladder"
+                        },
+                        new
+                        {
+                            Code = "U80",
+                            Category = 'U',
+                            Description = "Congenital anomaly urinary"
+                        },
+                        new
+                        {
+                            Code = "U85",
+                            Category = 'U',
+                            Description = "Benign prostatic hypertrophy"
+                        },
+                        new
+                        {
+                            Code = "U88",
+                            Category = 'U',
+                            Description = "Glomerulonephritis/nephrotic syndrome"
+                        },
+                        new
+                        {
+                            Code = "U90",
+                            Category = 'U',
+                            Description = "Urinary calculus"
+                        },
+                        new
+                        {
+                            Code = "U95",
+                            Category = 'U',
+                            Description = "Urinary stress incontinence"
+                        },
+                        new
+                        {
+                            Code = "U99",
+                            Category = 'U',
+                            Description = "Urinary disease NOS"
+                        },
+                        new
+                        {
+                            Code = "W01",
+                            Category = 'W',
+                            Description = "Question of pregnancy"
+                        },
+                        new
+                        {
+                            Code = "W02",
+                            Category = 'W',
+                            Description = "Fear of pregnancy"
+                        },
+                        new
+                        {
+                            Code = "W03",
+                            Category = 'W',
+                            Description = "Antepartum bleeding"
+                        },
+                        new
+                        {
+                            Code = "W05",
+                            Category = 'W',
+                            Description = "Pregnancy vomiting/nausea"
+                        },
+                        new
+                        {
+                            Code = "W10",
+                            Category = 'W',
+                            Description = "Infertility/subfertility female"
+                        },
+                        new
+                        {
+                            Code = "W11",
+                            Category = 'W',
+                            Description = "Contraception postcoital"
+                        },
+                        new
+                        {
+                            Code = "W12",
+                            Category = 'W',
+                            Description = "Contraception NOS"
+                        },
+                        new
+                        {
+                            Code = "W70",
+                            Category = 'W',
+                            Description = "Puerperal infection/sepsis"
+                        },
+                        new
+                        {
+                            Code = "W71",
+                            Category = 'W',
+                            Description = "Infections complicating pregnancy"
+                        },
+                        new
+                        {
+                            Code = "W75",
+                            Category = 'W',
+                            Description = "Malignant neoplasm complicating pregnancy"
+                        },
+                        new
+                        {
+                            Code = "W78",
+                            Category = 'W',
+                            Description = "Pregnancy"
+                        },
+                        new
+                        {
+                            Code = "W79",
+                            Category = 'W',
+                            Description = "Unwanted pregnancy"
+                        },
+                        new
+                        {
+                            Code = "W80",
+                            Category = 'W',
+                            Description = "Ectopic pregnancy"
+                        },
+                        new
+                        {
+                            Code = "W81",
+                            Category = 'W',
+                            Description = "Toxaemia of pregnancy"
+                        },
+                        new
+                        {
+                            Code = "W82",
+                            Category = 'W',
+                            Description = "Abortion spontaneous"
+                        },
+                        new
+                        {
+                            Code = "W83",
+                            Category = 'W',
+                            Description = "Abortion induced"
+                        },
+                        new
+                        {
+                            Code = "W84",
+                            Category = 'W',
+                            Description = "Pregnancy at risk NOS"
+                        },
+                        new
+                        {
+                            Code = "W85",
+                            Category = 'W',
+                            Description = "Gestational diabetes"
+                        },
+                        new
+                        {
+                            Code = "W90",
+                            Category = 'W',
+                            Description = "Uncomplicated labour/delivery"
+                        },
+                        new
+                        {
+                            Code = "W91",
+                            Category = 'W',
+                            Description = "Complicated labour/delivery NOS"
+                        },
+                        new
+                        {
+                            Code = "W92",
+                            Category = 'W',
+                            Description = "Complicated delivery NOS"
+                        },
+                        new
+                        {
+                            Code = "W93",
+                            Category = 'W',
+                            Description = "Postnatal care"
+                        },
+                        new
+                        {
+                            Code = "W94",
+                            Category = 'W',
+                            Description = "Lactation problem"
+                        },
+                        new
+                        {
+                            Code = "W95",
+                            Category = 'W',
+                            Description = "Benign neoplasm breast female"
+                        },
+                        new
+                        {
+                            Code = "W96",
+                            Category = 'W',
+                            Description = "Malignant neoplasm breast female"
+                        },
+                        new
+                        {
+                            Code = "W99",
+                            Category = 'W',
+                            Description = "Pregnancy/family planning disease NOS"
+                        },
+                        new
+                        {
+                            Code = "X01",
+                            Category = 'X',
+                            Description = "Genital pain female"
+                        },
+                        new
+                        {
+                            Code = "X02",
+                            Category = 'X',
+                            Description = "Menstrual pain"
+                        },
+                        new
+                        {
+                            Code = "X03",
+                            Category = 'X',
+                            Description = "Intermenstrual pain"
+                        },
+                        new
+                        {
+                            Code = "X04",
+                            Category = 'X',
+                            Description = "Painful intercourse female"
+                        },
+                        new
+                        {
+                            Code = "X05",
+                            Category = 'X',
+                            Description = "Menstruation absent/scanty"
+                        },
+                        new
+                        {
+                            Code = "X06",
+                            Category = 'X',
+                            Description = "Menstruation excessive"
+                        },
+                        new
+                        {
+                            Code = "X07",
+                            Category = 'X',
+                            Description = "Menstruation irregular/frequent"
+                        },
+                        new
+                        {
+                            Code = "X08",
+                            Category = 'X',
+                            Description = "Intermenstrual bleeding"
+                        },
+                        new
+                        {
+                            Code = "X09",
+                            Category = 'X',
+                            Description = "Premenstrual symptom/complaint"
+                        },
+                        new
+                        {
+                            Code = "X10",
+                            Category = 'X',
+                            Description = "Postponement of menstruation"
+                        },
+                        new
+                        {
+                            Code = "X11",
+                            Category = 'X',
+                            Description = "Menopausal symptom/complaint"
+                        },
+                        new
+                        {
+                            Code = "X12",
+                            Category = 'X',
+                            Description = "Postmenopausal bleeding"
+                        },
+                        new
+                        {
+                            Code = "X13",
+                            Category = 'X',
+                            Description = "Postcoital bleeding"
+                        },
+                        new
+                        {
+                            Code = "X14",
+                            Category = 'X',
+                            Description = "Vaginal discharge"
+                        },
+                        new
+                        {
+                            Code = "X70",
+                            Category = 'X',
+                            Description = "Syphilis female genital"
+                        },
+                        new
+                        {
+                            Code = "X71",
+                            Category = 'X',
+                            Description = "Gonorrhoea female genital"
+                        },
+                        new
+                        {
+                            Code = "X72",
+                            Category = 'X',
+                            Description = "Genital candidiasis female"
+                        },
+                        new
+                        {
+                            Code = "X73",
+                            Category = 'X',
+                            Description = "Trichomoniasis genital female"
+                        },
+                        new
+                        {
+                            Code = "X74",
+                            Category = 'X',
+                            Description = "Pelvic inflammatory disease"
+                        },
+                        new
+                        {
+                            Code = "X75",
+                            Category = 'X',
+                            Description = "Malignant neoplasm cervix"
+                        },
+                        new
+                        {
+                            Code = "X76",
+                            Category = 'X',
+                            Description = "Malignant neoplasm uterus"
+                        },
+                        new
+                        {
+                            Code = "X77",
+                            Category = 'X',
+                            Description = "Malignant neoplasm ovary"
+                        },
+                        new
+                        {
+                            Code = "X78",
+                            Category = 'X',
+                            Description = "Fibroids uterine"
+                        },
+                        new
+                        {
+                            Code = "X79",
+                            Category = 'X',
+                            Description = "Benign neoplasm genital female"
+                        },
+                        new
+                        {
+                            Code = "X80",
+                            Category = 'X',
+                            Description = "Endometriosis"
+                        },
+                        new
+                        {
+                            Code = "X81",
+                            Category = 'X',
+                            Description = "Premenstrual tension syndrome"
+                        },
+                        new
+                        {
+                            Code = "X82",
+                            Category = 'X',
+                            Description = "Genital prolapse female"
+                        },
+                        new
+                        {
+                            Code = "X83",
+                            Category = 'X',
+                            Description = "Vaginitis/vulvitis NOS"
+                        },
+                        new
+                        {
+                            Code = "X84",
+                            Category = 'X',
+                            Description = "Cervicitis/endocervicitis"
+                        },
+                        new
+                        {
+                            Code = "X85",
+                            Category = 'X',
+                            Description = "Cervical smear abnormal"
+                        },
+                        new
+                        {
+                            Code = "X87",
+                            Category = 'X',
+                            Description = "Uterine polyp"
+                        },
+                        new
+                        {
+                            Code = "X88",
+                            Category = 'X',
+                            Description = "Polycystic ovaries"
+                        },
+                        new
+                        {
+                            Code = "X89",
+                            Category = 'X',
+                            Description = "Ovarian cyst"
+                        },
+                        new
+                        {
+                            Code = "X99",
+                            Category = 'X',
+                            Description = "Female genital disease NOS"
+                        },
+                        new
+                        {
+                            Code = "Y01",
+                            Category = 'Y',
+                            Description = "Pain in penis"
+                        },
+                        new
+                        {
+                            Code = "Y02",
+                            Category = 'Y',
+                            Description = "Pain in testis/scrotum"
+                        },
+                        new
+                        {
+                            Code = "Y03",
+                            Category = 'Y',
+                            Description = "Urethral discharge male"
+                        },
+                        new
+                        {
+                            Code = "Y04",
+                            Category = 'Y',
+                            Description = "Genital symptom/complaint male NOS"
+                        },
+                        new
+                        {
+                            Code = "Y05",
+                            Category = 'Y',
+                            Description = "Infertility/subfertility male"
+                        },
+                        new
+                        {
+                            Code = "Y06",
+                            Category = 'Y',
+                            Description = "Sexual dysfunction male NOS"
+                        },
+                        new
+                        {
+                            Code = "Y07",
+                            Category = 'Y',
+                            Description = "Sexual function concern male"
+                        },
+                        new
+                        {
+                            Code = "Y08",
+                            Category = 'Y',
+                            Description = "Genital symptom male NOS"
+                        },
+                        new
+                        {
+                            Code = "Y10",
+                            Category = 'Y',
+                            Description = "Infertility male NOS"
+                        },
+                        new
+                        {
+                            Code = "Y13",
+                            Category = 'Y',
+                            Description = "Sterilisation male"
+                        },
+                        new
+                        {
+                            Code = "Y14",
+                            Category = 'Y',
+                            Description = "Family planning male NOS"
+                        },
+                        new
+                        {
+                            Code = "Y70",
+                            Category = 'Y',
+                            Description = "Syphilis male"
+                        },
+                        new
+                        {
+                            Code = "Y71",
+                            Category = 'Y',
+                            Description = "Gonorrhoea male"
+                        },
+                        new
+                        {
+                            Code = "Y72",
+                            Category = 'Y',
+                            Description = "Genital herpes male"
+                        },
+                        new
+                        {
+                            Code = "Y73",
+                            Category = 'Y',
+                            Description = "Prostatitis/seminal vesiculitis"
+                        },
+                        new
+                        {
+                            Code = "Y74",
+                            Category = 'Y',
+                            Description = "Orchitis/epididymitis"
+                        },
+                        new
+                        {
+                            Code = "Y75",
+                            Category = 'Y',
+                            Description = "Balanitis"
+                        },
+                        new
+                        {
+                            Code = "Y76",
+                            Category = 'Y',
+                            Description = "Condylomata acuminata male"
+                        },
+                        new
+                        {
+                            Code = "Y77",
+                            Category = 'Y',
+                            Description = "Malignant neoplasm prostate"
+                        },
+                        new
+                        {
+                            Code = "Y78",
+                            Category = 'Y',
+                            Description = "Malignant neoplasm male genital NOS"
+                        },
+                        new
+                        {
+                            Code = "Y79",
+                            Category = 'Y',
+                            Description = "Benign neoplasm male genital"
+                        },
+                        new
+                        {
+                            Code = "Y80",
+                            Category = 'Y',
+                            Description = "Congenital anomaly male genital"
+                        },
+                        new
+                        {
+                            Code = "Y81",
+                            Category = 'Y',
+                            Description = "Phimosis/redundant prepuce"
+                        },
+                        new
+                        {
+                            Code = "Y82",
+                            Category = 'Y',
+                            Description = "Hydrocele"
+                        },
+                        new
+                        {
+                            Code = "Y83",
+                            Category = 'Y',
+                            Description = "Undescended testicle"
+                        },
+                        new
+                        {
+                            Code = "Y84",
+                            Category = 'Y',
+                            Description = "Erectile dysfunction"
+                        },
+                        new
+                        {
+                            Code = "Y85",
+                            Category = 'Y',
+                            Description = "Benign prostatic hypertrophy"
+                        },
+                        new
+                        {
+                            Code = "Y99",
+                            Category = 'Y',
+                            Description = "Male genital disease NOS"
+                        },
+                        new
+                        {
+                            Code = "Z01",
+                            Category = 'Z',
+                            Description = "Poverty/financial problem"
+                        },
+                        new
+                        {
+                            Code = "Z02",
+                            Category = 'Z',
+                            Description = "Food/water problem"
+                        },
+                        new
+                        {
+                            Code = "Z03",
+                            Category = 'Z',
+                            Description = "Housing/neighbourhood problem"
+                        },
+                        new
+                        {
+                            Code = "Z04",
+                            Category = 'Z',
+                            Description = "Social cultural problem"
+                        },
+                        new
+                        {
+                            Code = "Z05",
+                            Category = 'Z',
+                            Description = "Work problem"
+                        },
+                        new
+                        {
+                            Code = "Z06",
+                            Category = 'Z',
+                            Description = "Unemployment problem"
+                        },
+                        new
+                        {
+                            Code = "Z07",
+                            Category = 'Z',
+                            Description = "Education problem"
+                        },
+                        new
+                        {
+                            Code = "Z08",
+                            Category = 'Z',
+                            Description = "Social welfare problem"
+                        },
+                        new
+                        {
+                            Code = "Z09",
+                            Category = 'Z',
+                            Description = "Legal problem"
+                        },
+                        new
+                        {
+                            Code = "Z10",
+                            Category = 'Z',
+                            Description = "Health care system problem"
+                        },
+                        new
+                        {
+                            Code = "Z11",
+                            Category = 'Z',
+                            Description = "Compliance/being ill problem"
+                        },
+                        new
+                        {
+                            Code = "Z12",
+                            Category = 'Z',
+                            Description = "Relationship problem with partner"
+                        },
+                        new
+                        {
+                            Code = "Z13",
+                            Category = 'Z',
+                            Description = "Partner's behaviour problem"
+                        },
+                        new
+                        {
+                            Code = "Z14",
+                            Category = 'Z',
+                            Description = "Illness problem partner"
+                        },
+                        new
+                        {
+                            Code = "Z15",
+                            Category = 'Z',
+                            Description = "Loss/death problem partner"
+                        },
+                        new
+                        {
+                            Code = "Z16",
+                            Category = 'Z',
+                            Description = "Relationship problem child"
+                        },
+                        new
+                        {
+                            Code = "Z18",
+                            Category = 'Z',
+                            Description = "Illness problem child"
+                        },
+                        new
+                        {
+                            Code = "Z19",
+                            Category = 'Z',
+                            Description = "Loss/death problem child"
+                        },
+                        new
+                        {
+                            Code = "Z20",
+                            Category = 'Z',
+                            Description = "Relationship problem parent"
+                        },
+                        new
+                        {
+                            Code = "Z21",
+                            Category = 'Z',
+                            Description = "Behaviour problem parent"
+                        },
+                        new
+                        {
+                            Code = "Z22",
+                            Category = 'Z',
+                            Description = "Illness problem parent"
+                        },
+                        new
+                        {
+                            Code = "Z23",
+                            Category = 'Z',
+                            Description = "Loss/death problem parent"
+                        },
+                        new
+                        {
+                            Code = "Z24",
+                            Category = 'Z',
+                            Description = "Relationship problem sibling"
+                        },
+                        new
+                        {
+                            Code = "Z25",
+                            Category = 'Z',
+                            Description = "Relationship problem family member NOS"
+                        },
+                        new
+                        {
+                            Code = "Z27",
+                            Category = 'Z',
+                            Description = "Fear of social problem NOS"
+                        },
+                        new
+                        {
+                            Code = "Z28",
+                            Category = 'Z',
+                            Description = "Limited function/disability NOS"
+                        },
+                        new
+                        {
+                            Code = "Z29",
+                            Category = 'Z',
+                            Description = "Social problem NOS"
+                        });
+                });
+
             modelBuilder.Entity("BetterHealthCareAPI.Domain.Models.MedicalFile", b =>
                 {
                     b.Property<int>("Id")
@@ -29,11 +2510,16 @@ namespace BetterHealthCareAPI.Migrations
                     b.Property<DateTime>("DateOfCreation")
                         .HasColumnType("TEXT");
 
+                    b.Property<int?>("EpisodeId")
+                        .HasColumnType("INTEGER");
+
                     b.Property<string>("FileName")
                         .IsRequired()
                         .HasColumnType("TEXT");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("EpisodeId");
 
                     b.ToTable("MedicalFiles");
                 });
@@ -108,6 +2594,94 @@ namespace BetterHealthCareAPI.Migrations
                     b.ToTable("Procedures");
                 });
 
+            modelBuilder.Entity("BetterHealthCareAPI.Domain.Models.Soap", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Assessment")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("EpisodeId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Objective")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Plan")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Subjective")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EpisodeId")
+                        .IsUnique();
+
+                    b.ToTable("Soaps");
+                });
+
+            modelBuilder.Entity("BetterHealthCareAPI.Domain.Models.Episode", b =>
+                {
+                    b.HasOne("BetterHealthCareAPI.Domain.Models.HealthProfessional", "CreatedBy")
+                        .WithMany()
+                        .HasForeignKey("CreatedById")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("BetterHealthCareAPI.Domain.Models.HealthProblem", "HealthProblem")
+                        .WithMany("Episodes")
+                        .HasForeignKey("HealthProblemId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("BetterHealthCareAPI.Domain.Models.Patient", "Patient")
+                        .WithMany("Episodes")
+                        .HasForeignKey("PatientId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("CreatedBy");
+
+                    b.Navigation("HealthProblem");
+
+                    b.Navigation("Patient");
+                });
+
+            modelBuilder.Entity("BetterHealthCareAPI.Domain.Models.HealthProblem", b =>
+                {
+                    b.HasOne("BetterHealthCareAPI.Domain.Models.Icpc", "Icpc")
+                        .WithMany()
+                        .HasForeignKey("IcpcCode")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("BetterHealthCareAPI.Domain.Models.Patient", "Patient")
+                        .WithMany("HealthProblems")
+                        .HasForeignKey("PatientId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Icpc");
+
+                    b.Navigation("Patient");
+                });
+
+            modelBuilder.Entity("BetterHealthCareAPI.Domain.Models.MedicalFile", b =>
+                {
+                    b.HasOne("BetterHealthCareAPI.Domain.Models.Episode", "Episode")
+                        .WithMany("Files")
+                        .HasForeignKey("EpisodeId");
+
+                    b.Navigation("Episode");
+                });
+
             modelBuilder.Entity("BetterHealthCareAPI.Domain.Models.PatientAction", b =>
                 {
                     b.HasOne("BetterHealthCareAPI.Domain.Models.Patient", "Patient")
@@ -127,9 +2701,36 @@ namespace BetterHealthCareAPI.Migrations
                     b.Navigation("Procedure");
                 });
 
+            modelBuilder.Entity("BetterHealthCareAPI.Domain.Models.Soap", b =>
+                {
+                    b.HasOne("BetterHealthCareAPI.Domain.Models.Episode", "Episode")
+                        .WithOne("Soap")
+                        .HasForeignKey("BetterHealthCareAPI.Domain.Models.Soap", "EpisodeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Episode");
+                });
+
+            modelBuilder.Entity("BetterHealthCareAPI.Domain.Models.Episode", b =>
+                {
+                    b.Navigation("Files");
+
+                    b.Navigation("Soap");
+                });
+
+            modelBuilder.Entity("BetterHealthCareAPI.Domain.Models.HealthProblem", b =>
+                {
+                    b.Navigation("Episodes");
+                });
+
             modelBuilder.Entity("BetterHealthCareAPI.Domain.Models.Patient", b =>
                 {
                     b.Navigation("Actions");
+
+                    b.Navigation("Episodes");
+
+                    b.Navigation("HealthProblems");
                 });
 #pragma warning restore 612, 618
         }

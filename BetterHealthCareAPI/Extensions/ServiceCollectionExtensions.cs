@@ -22,10 +22,17 @@ namespace BetterHealthCareAPI.Extensions
 
         public static IServiceCollection AddApplicationServices(this IServiceCollection services)
         {
+            // v1
             services.AddScoped<IPatientService, PatientService>();
             services.AddScoped<IProcedureService, ProcedureService>();
             services.AddScoped<IPatientActionService, PatientActionService>();
             services.AddScoped<IMedicalFileService, MedicalFileService>();
+
+            // v2
+            services.AddScoped<IIcpcService, IcpcService>();
+            services.AddScoped<IHealthProfessionalService, HealthProfessionalService>();
+            services.AddScoped<IHealthProblemService, HealthProblemService>();
+            services.AddScoped<IEpisodeService, EpisodeService>();
 
             services.AddAutoMapper(typeof(Application.Mapper.MappingProfile));
 
